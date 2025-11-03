@@ -1,0 +1,12 @@
+{
+  "name": "donation-frontend",
+  "version": "1.0.0",
+  "description": "Spendenliste Frontend",
+  "scripts": {
+    "start": "npx http-server . -p 3000",
+    "build": "echo 'No build needed'"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}

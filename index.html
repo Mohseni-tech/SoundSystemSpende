@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💚 Muntazira-E-Zahoor 14 Masoomin Magdeburg</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #f3f4f6;
+  background-image: url("https://zoartsglobal.com/wp-content/uploads/2020/09/Iraq-Najaf.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body.rtl { direction: rtl; }
+h1, h2 { 
+  color: #0b5e0b; 
+  background: rgba(255,255,255,0.95);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+select#languageSelect {
+  float: right;
+  margin-top: -40px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  border: 2px solid #16a34a;
+  background: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+.aktion, form, #adminPanel, #motivation {
+  background: rgba(255,255,255,0.95);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.progress { background: #eee; border-radius: 10px; height: 10px; margin-top: 8px; }
+.progress-bar { background: #16a34a; height: 10px; border-radius: 10px; transition: width 0.3s ease; }
+.pending {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+button.approve {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+button.approve:hover { background: #15803d; }
+button.delete {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 5px;
+}
+button.delete:hover { background: #b91c1c; }
+form input, form select { 
+  width: 100%; 
+  padding: 8px; 
+  border: 1px solid #ddd; 
+  border-radius: 6px; 
+  margin-top: 5px; 
+  box-sizing: border-box;
+}
+form button { 
+  background: #16a34a; 
+  color: white; 
+  border: none; 
+  padding: 10px 20px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-size: 16px; 
+  margin-top: 10px; 
+  width: 100%;
+}
+form button:hover { background: #15803d; }
+#loginBtn { 
+  background: #2563eb; 
+  color: white; 
+  border: none; 
+  padding: 8px 16px; 
+  border-radius: 6px; 
+  cursor: pointer;
+}
+#loginBtn:hover { background: #1d4ed8; }
+.radio-group { margin: 10px 0; }
+.radio-group label { margin-right: 15px; display: inline-block; }
+.donation { padding: 5px 0; border-bottom: 1px solid #eee; }
+.donation:last-child { border-bottom: none; }
+#backendUrl {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #2563eb;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.status-online { background: #16a34a; }
+.status-offline { background: #dc2626; }
+</style>
+</head>
+<body>
+
+<h1 id="mainTitle">💚 Muntazira-E-Zahoor 14 Masoomin Magdeburg</h1>
+<select id="languageSelect">
+  <option value="de">🇩🇪 Deutsch</option>
+  <option value="en">🇬🇧 English</option>
+  <option value="fa">🇮🇷 فارسی (Persisch)</option>
+  <option value="ur">🇵🇰 اردو (Urdu)</option>
+  <option value="ar">🇸🇦 العربية (Arabisch)</option>
+</select>
+
+<div id="motivation"></div>
+
+<div id="adminPanel">
+  <label>Backend URL:
+    <input type="text" id="backendUrl" value="http://localhost:8000" placeholder="https://your-backend.com">
+  </label>
+  <button id="loginBtn">🔒 Admin Login</button>
+  <p id="adminStatus"><span class="status-indicator status-offline"></span>Nicht eingeloggt</p>
+</div>
+
+<h2 id="donateTitle">Spende eintragen</h2>
+<form id="spendenForm">
+  <label id="labelVorname">Vorname: <input type="text" id="vorname" required /></label>
+  <label id="labelNachname">Nachname: <input type="text" id="nachname" /></label>
+  <label id="labelTelefon">Telefon: <input type="text" id="telefon" /></label>
+  <div class="radio-group">
+    <p id="labelKontaktArt">Kontaktart:</p>
+    <label><input type="radio" name="kontaktArt" value="WhatsApp" checked /> <span id="whatsappLabel">WhatsApp</span></label>
+    <label><input type="radio" name="kontaktArt" value="Telefon" /> <span id="telefonLabel">Telefon</span></label>
+  </div>
+  <label id="labelBetrag">Betrag (€): <input type="number" id="betrag" required min="1" step="0.01" /></label>
+  <label id="labelAktion">Aktion: <select id="aktion"></select></label>
+  <button id="submitBtn" type="submit">💸 Spenden</button>
+</form>
+
+<h2 id="pendingTitle">Ausstehende Spenden</h2>
+<div id="pendingList">Keine ausstehenden Spenden.</div>
+
+<h2 id="activeTitle">Aktive Aktionen</h2>
+<div id="aktionen"></div>
+
+<script>
+const ADMIN_PASSWORD = "admin123";
+
+let BACKEND_URL = "http://localhost:8000";
+let isAdmin = false;
+let pendingDonations = [];
+let aktionen = [
+  { id: 1, name: "Neue Lautsprecher", ziel: 4000, gesammelt: 0, donations: [] },
+  { id: 2, name: "Ayam-E-Fatemiyeh", ziel: 1000, gesammelt: 0, donations: [] }
+];
+
+const texts = {
+  de: {
+    mainTitle: "💚 Muntazira-E-Zahoor 14 Masoomin Magdeburg",
+    motivationTitle: "Unterstütze unser Soundsystem!",
+    motivation1: "Unser Soundsystem ist leider defekt.",
+    motivation2: "Ein funktionierendes Soundsystem sorgt dafür, dass jede Stimme gehört wird.",
+    motivation3: "Jeder Beitrag bringt uns näher.",
+    donateTitle: "Spende eintragen",
+    firstName: "Vorname",
+    lastName: "Nachname",
+    phone: "Telefon",
+    contactType: "Kontaktart",
+    whatsapp: "WhatsApp",
+    telephone: "Telefon",
+    amount: "Betrag (€)",
+    action: "Aktion",
+    donate: "Spenden",
+    pendingDonations: "Ausstehende Spenden",
+    activeActions: "Aktive Aktionen",
+    pending: "Keine ausstehenden Spenden.",
+    confirm: "✅ Bestätigen",
+    delete: "🗑️ Löschen",
+    anonymous: "Anonym",
+    adminNotLogged: "Nicht eingeloggt",
+    adminLogged: "✅ Admin eingeloggt",
+    login: "🔒 Admin Login",
+    goalLabel: "Fehlend",
+    wantsToDonate: "möchte",
+    donateFor: "für",
+    spenden: "spenden",
+    invalidAmount: "⚠️ Betrag ungültig",
+    wrongPassword: "❌ Falsches Passwort!",
+    enterPassword: "Admin Passwort eingeben:",
+    noDonations: "Noch keine Spenden",
+    donationSuccess: "✅ Spende erfolgreich!",
+    donationError: "❌ Fehler beim Speichern",
+    confirmDelete: "Wirklich löschen?"
+  },
+  en: {
+    mainTitle: "💚 Muntazira-E-Zahoor 14 Masoomin Magdeburg",
+    motivationTitle: "Support Our Sound System!",
+    motivation1: "Our sound system is broken.",
+    motivation2: "A working system ensures every voice is heard.",
+    motivation3: "Every contribution helps.",
+    donateTitle: "Add Donation",
+    firstName: "First Name",
+    lastName: "Last Name",
+    phone: "Phone",
+    contactType: "Contact Type",
+    whatsapp: "WhatsApp",
+    telephone: "Phone",
+    amount: "Amount (€)",
+    action: "Campaign",
+    donate: "Donate",
+    pendingDonations: "Pending Donations",
+    activeActions: "Active Campaigns",
+    pending: "No pending donations.",
+    confirm: "✅ Confirm",
+    delete: "🗑️ Delete",
+    anonymous: "Anonymous",
+    adminNotLogged: "Not logged in",
+    adminLogged: "✅ Admin logged in",
+    login: "🔒 Admin Login",
+    goalLabel: "Remaining",
+    wantsToDonate: "wants to donate",
+    donateFor: "for",
+    spenden: "",
+    invalidAmount: "⚠️ Invalid amount",
+    wrongPassword: "❌ Wrong password!",
+    enterPassword: "Enter password:",
+    noDonations: "No donations yet",
+    donationSuccess: "✅ Donation saved!",
+    donationError: "❌ Error saving",
+    confirmDelete: "Really delete?"
+  },
+  fa: {
+    mainTitle: "💚 منتظره ظهور ۱۴ معصومین مگدبورگ",
+    motivationTitle: "از سیستم صوتی ما حمایت کنید!",
+    motivation1: "سیستم صوتی ما خراب است.",
+    motivation2: "یک سیستم کار کننده تضمین می‌کند که هر صدایی شنیده شود.",
+    motivation3: "هر کمکی به ما نزدیک‌تر می‌شویم.",
+    donateTitle: "ثبت کمک مالی",
+    firstName: "نام",
+    lastName: "نام خانوادگی",
+    phone: "تلفن",
+    contactType: "نوع تماس",
+    whatsapp: "واتساپ",
+    telephone: "تلفن",
+    amount: "مبلغ (€)",
+    action: "کمپین",
+    donate: "کمک مالی",
+    pendingDonations: "کمک‌های در انتظار",
+    activeActions: "کمپین‌های فعال",
+    pending: "کمک مالی در انتظار وجود ندارد.",
+    confirm: "✅ تایید",
+    delete: "🗑️ حذف",
+    anonymous: "ناشناس",
+    adminNotLogged: "وارد نشده",
+    adminLogged: "✅ ادمین وارد شده",
+    login: "🔒 ورود ادمین",
+    goalLabel: "باقی‌مانده",
+    wantsToDonate: "می‌خواهد",
+    donateFor: "برای",
+    spenden: "کمک کند",
+    invalidAmount: "⚠️ مبلغ نامعتبر",
+    wrongPassword: "❌ رمز عبور اشتباه!",
+    enterPassword: "رمز عبور را وارد کنید:",
+    noDonations: "هنوز کمکی نشده",
+    donationSuccess: "✅ کمک مالی ثبت شد!",
+    donationError: "❌ خطا در ذخیره",
+    confirmDelete: "واقعاً حذف شود?"
+  },
+  ur: {
+    mainTitle: "💚 منتظر ظہور ۱۴ معصومین میگڈیبرگ",
+    motivationTitle: "ہمارے ساؤنڈ سسٹم کی مدد کریں!",
+    motivation1: "ہمارا ساؤنڈ سسٹم خراب ہے۔",
+    motivation2: "ایک کام کرنے والا سسٹم یقینی بناتا ہے کہ ہر آواز سنی جائے۔",
+    motivation3: "ہر تعاون ہمیں قریب لاتا ہے۔",
+    donateTitle: "عطیہ درج کریں",
+    firstName: "نام",
+    lastName: "خاندانی نام",
+    phone: "فون",
+    contactType: "رابطے کی قسم",
+    whatsapp: "واٹس ایپ",
+    telephone: "فون",
+    amount: "رقم (€)",
+    action: "مہم",
+    donate: "عطیہ دیں",
+    pendingDonations: "زیر التواء عطیات",
+    activeActions: "فعال مہمات",
+    pending: "کوئی زیر التواء عطیات نہیں۔",
+    confirm: "✅ تصدیق کریں",
+    delete: "🗑️ حذف کریں",
+    anonymous: "گمنام",
+    adminNotLogged: "لاگ ان نہیں",
+    adminLogged: "✅ ایڈمن لاگ ان",
+    login: "🔒 ایڈمن لاگ ان",
+    goalLabel: "باقی",
+    wantsToDonate: "چاہتا ہے",
+    donateFor: "کے لیے",
+    spenden: "عطیہ دینا",
+    invalidAmount: "⚠️ غلط رقم",
+    wrongPassword: "❌ غلط پاسورڈ!",
+    enterPassword: "پاسورڈ درج کریں:",
+    noDonations: "ابھی تک کوئی عطیات نہیں",
+    donationSuccess: "✅ عطیہ محفوظ ہو گیا!",
+    donationError: "❌ محفوظ کرنے میں خرابی",
+    confirmDelete: "واقعی حذف کریں?"
+  },
+  ar: {
+    mainTitle: "💚 منتظرة الظهور ١٤ معصومين ماغدبورغ",
+    motivationTitle: "ادعم نظام الصوت لدينا!",
+    motivation1: "نظام الصوت لدينا معطل.",
+    motivation2: "نظام عامل يضمن سماع كل صوت.",
+    motivation3: "كل مساهمة تقربنا.",
+    donateTitle: "تسجيل تبرع",
+    firstName: "الاسم الأول",
+    lastName: "اسم العائلة",
+    phone: "الهاتف",
+    contactType: "نوع الاتصال",
+    whatsapp: "واتساب",
+    telephone: "الهاتف",
+    amount: "المبلغ (€)",
+    action: "الحملة",
+    donate: "تبرع",
+    pendingDonations: "التبرعات المعلقة",
+    activeActions: "الحملات النشطة",
+    pending: "لا توجد تبرعات معلقة.",
+    confirm: "✅ تأكيد",
+    delete: "🗑️ حذف",
+    anonymous: "مجهول",
+    adminNotLogged: "غير مسجل الدخول",
+    adminLogged: "✅ تم تسجيل دخول المسؤول",
+    login: "🔒 تسجيل دخول المسؤول",
+    goalLabel: "المتبقي",
+    wantsToDonate: "يريد",
+    donateFor: "لـ",
+    spenden: "التبرع",
+    invalidAmount: "⚠️ مبلغ غير صالح",
+    wrongPassword: "❌ كلمة مرور خاطئة!",
+    enterPassword: "أدخل كلمة المرور:",
+    noDonations: "لا توجد تبرعات بعد",
+    donationSuccess: "✅ تم حفظ التبرع!",
+    donationError: "❌ خطأ في الحفظ",
+    confirmDelete: "هل تريد حقاً الحذف؟"
+  }
+};
+
+let currentLang = "de";
+const form = document.getElementById("spendenForm");
+const pendingList = document.getElementById("pendingList");
+const aktionenContainer = document.getElementById("aktionen");
+const selectAktion = document.getElementById("aktion");
+const adminStatus = document.getElementById("adminStatus");
+const loginBtn = document.getElementById("loginBtn");
+const motivationDiv = document.getElementById("motivation");
+const backendUrlInput = document.getElementById("backendUrl");
+
+// Backend URL aus localStorage laden
+const savedUrl = localStorage.getItem('backendUrl');
+if (savedUrl) {
+  BACKEND_URL = savedUrl;
+  backendUrlInput.value = savedUrl;
+}
+
+backendUrlInput.addEventListener('change', () => {
+  BACKEND_URL = backendUrlInput.value.trim();
+  localStorage.setItem('backendUrl', BACKEND_URL);
+  console.log("🔄 Backend URL aktualisiert:", BACKEND_URL);
+  fetchStatistics();
+});
+
+document.getElementById("languageSelect").addEventListener("change", e => {
+  currentLang = e.target.value;
+  applyLanguage();
+});
+
+function applyLanguage() {
+  const t = texts[currentLang];
+  const isRTL = ['fa', 'ur', 'ar'].includes(currentLang);
+  document.body.className = isRTL ? 'rtl' : '';
+  
+  document.getElementById("mainTitle").textContent = t.mainTitle;
+  motivationDiv.innerHTML = `<p><strong>${t.motivationTitle}</strong></p><p>${t.motivation1}</p><p>${t.motivation2}</p><p>${t.motivation3}</p>`;
+  document.getElementById("donateTitle").textContent = t.donateTitle;
+  document.getElementById("labelVorname").childNodes[0].textContent = t.firstName + ": ";
+  document.getElementById("labelNachname").childNodes[0].textContent = t.lastName + ": ";
+  document.getElementById("labelTelefon").childNodes[0].textContent = t.phone + ": ";
+  document.getElementById("labelKontaktArt").textContent = t.contactType + ":";
+  document.getElementById("whatsappLabel").textContent = t.whatsapp;
+  document.getElementById("telefonLabel").textContent = t.telephone;
+  document.getElementById("labelBetrag").childNodes[0].textContent = t.amount + ": ";
+  document.getElementById("labelAktion").childNodes[0].textContent = t.action + ": ";
+  document.getElementById("submitBtn").textContent = "💸 " + t.donate;
+  document.getElementById("pendingTitle").textContent = t.pendingDonations;
+  document.getElementById("activeTitle").textContent = t.activeActions;
+  loginBtn.textContent = t.login;
+  updateAdminStatus();
+  renderPending();
+  renderAktionen();
+}
+
+function updateAdminStatus() {
+  const t = texts[currentLang];
+  const statusClass = isAdmin ? 'status-online' : 'status-offline';
+  const statusText = isAdmin ? t.adminLogged : t.adminNotLogged;
+  adminStatus.innerHTML = `<span class="status-indicator ${statusClass}"></span>${statusText}`;
+}
+
+loginBtn.addEventListener("click", async () => {
+  const t = texts[currentLang];
+  const pwd = prompt(t.enterPassword);
+  if (pwd === ADMIN_PASSWORD) {
+    isAdmin = true;
+    updateAdminStatus();
+    await fetchPending();
+  } else if (pwd) {
+    alert(t.wrongPassword);
+  }
+});
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = texts[currentLang];
+  
+  const aktionIndex = parseInt(selectAktion.value);
+  const aktion = aktionen[aktionIndex];
+  const betrag = parseFloat(document.getElementById("betrag").value);
+  
+  if (!betrag || betrag <= 0) {
+    alert(t.invalidAmount);
+    return;
+  }
+  
+  const spende = {
+    name: document.getElementById("vorname").value || t.anonymous,
+    nachname: document.getElementById("nachname").value || "",
+    telefon: document.getElementById("telefon").value || "",
+    kontaktArt: document.querySelector("input[name='kontaktArt']:checked").value,
+    betrag: betrag,
+    aktionName: aktion.name
+  };
+
+  console.log("📤 Sende:", spende);
+  
+  try {
+    const response = await fetch(`${BACKEND_URL}/donation`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(spende)
+    });
+    
+    console.log("📡 Status:", response.status);
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("❌ Error:", errorText);
+      throw new Error(`HTTP ${response.status}`);
+    }
+    
+    const data = await response.json();
+    console.log("✅ Antwort:", data);
+    
+    alert(t.donationSuccess);
+    form.reset();
+    await fetchPending();
+    await fetchStatistics();
+    
+  } catch (error) {
+    console.error("❌ Fehler:", error);
+    alert(t.donationError + "\n\n" + error.message);
+  }
+});
+
+async function fetchPending() {
+  try {
+    const res = await fetch(`${BACKEND_URL}/donations/pending`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    pendingDonations = await res.json();
+    console.log("📋 Pending:", pendingDonations.length);
+    renderPending();
+  } catch (error) {
+    console.error("❌ fetchPending:", error);
+    pendingDonations = [];
+    renderPending();
+  }
+}
+
+function renderPending() {
+  const t = texts[currentLang];
+  pendingList.innerHTML = "";
+  
+  if (!pendingDonations.length) {
+    pendingList.textContent = t.pending;
+    return;
+  }
+  
+  pendingDonations.forEach(d => {
+    const div = document.createElement("div");
+    div.className = "pending";
+    
+    let text = `${d.name} ${t.wantsToDonate} ${formatCurrency(d.betrag)} ${t.donateFor} "${d.aktionName}"`;
+    if (t.spenden) text += " " + t.spenden;
+    
+    div.innerHTML = `<div style="flex:1;">${text}</div>`;
+    
+    if (isAdmin) {
+      const btnContainer = document.createElement("div");
+      
+      const confirmBtn = document.createElement("button");
+      confirmBtn.className = "approve";
+      confirmBtn.textContent = t.confirm;
+      confirmBtn.onclick = () => confirmDonation(d.id);
+      
+      const deleteBtn = document.createElement("button");
+      deleteBtn.className = "delete";
+      deleteBtn.textContent = t.delete;
+      deleteBtn.onclick = () => deleteDonation(d.id);
+      
+      btnContainer.appendChild(confirmBtn);
+      btnContainer.appendChild(deleteBtn);
+      div.appendChild(btnContainer);
+    }
+    
+    pendingList.appendChild(div);
+  });
+}
+
+async function confirmDonation(id) {
+  try {
+    await fetch(`${BACKEND_URL}/donation/confirm/${id}`, { method: 'POST' });
+    await fetchPending();
+    await fetchStatistics();
+  } catch (error) {
+    console.error("❌ confirm:", error);
+  }
+}
+
+async function deleteDonation(id) {
+  const t = texts[currentLang];
+  if (!confirm(t.confirmDelete)) return;
+  
+  try {
+    const response = await fetch(`${BACKEND_URL}/donation/${id}`, { method: 'DELETE' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    
+    console.log("🗑️ Gelöscht:", id);
+    await fetchPending();
+    await fetchStatistics();
+  } catch (error) {
+    console.error("❌ delete:", error);
+    alert(t.donationError);
+  }
+}
+
+async function fetchStatistics() {
+  try {
+    const res = await fetch(`${BACKEND_URL}/donations/statistics`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const stats = await res.json();
+    console.log("📊 Stats:", stats);
+    
+    aktionen.forEach(a => {
+      const stat = stats.aktionen.find(s => s.name === a.name);
+      if (stat) {
+        a.gesammelt = stat.gesammelt || 0;
+        a.donations = stat.donations || [];
+      } else {
+        a.gesammelt = 0;
+        a.donations = [];
+      }
+    });
+    
+    renderAktionen();
+  } catch (error) {
+    console.error("❌ fetchStats:", error);
+    renderAktionen();
+  }
+}
+
+function renderAktionen() {
+  const t = texts[currentLang];
+  aktionenContainer.innerHTML = "";
+  
+  aktionen.forEach(a => {
+    const prozent = Math.min((a.gesammelt / a.ziel) * 100, 100);
+    const fehlend = Math.max(a.ziel - a.gesammelt, 0);
+    
+    const div = document.createElement("div");
+    div.className = "aktion";
+    
+    let donationsHTML = a.donations && a.donations.length
+      ? a.donations.map(d => `<div class='donation'><strong>${d.name}</strong> – ${formatCurrency(d.betrag)}</div>`).join("")
+      : `<em>${t.noDonations}</em>`;
+    
+    div.innerHTML = `
+      <h3>${a.name}</h3>
+      <p>${formatCurrency(a.gesammelt)} / ${formatCurrency(a.ziel)} (${t.goalLabel}: ${formatCurrency(fehlend)})</p>
+      <div class="progress"><div class="progress-bar" style="width:${prozent}%;"></div></div>
+      <div style="margin-top:10px;">${donationsHTML}</div>
+    `;
+    
+    aktionenContainer.appendChild(div);
+  });
+  
+  selectAktion.innerHTML = aktionen.map((a, i) => `<option value="${i}">${a.name}</option>`).join("");
+}
+
+function formatCurrency(v) {
+  return new Intl.NumberFormat('de-DE', { style: "currency", currency: "EUR" }).format(v);
+}
+
+async function init() {
+  console.log("🚀 App startet...");
+  console.log("🔗 Backend:", BACKEND_URL);
+  applyLanguage();
+  await fetchStatistics();
+  if (isAdmin) await fetchPending();
+  
+  // Alle 30 Sekunden aktualisieren
+  setInterval(async () => {
+    await fetchStatistics();
+    if (isAdmin) await fetchPending();
+  }, 30000);
+}
+
+init();
+</script>
+</body>
+</html>
